@@ -1,0 +1,65 @@
+{
+  "label": "Balanced benchmark",
+  "city_counts": [
+    10,
+    20,
+    30,
+    50
+  ],
+  "layout": "random",
+  "instance_seed": 42,
+  "n_runs": 10,
+  "base_seed": 1000,
+  "budget_mode": "evaluations",
+  "evaluation_budget": 20000,
+  "time_budget_s": 0.5,
+  "aco": {
+    "n_ants": 20,
+    "n_iterations": 100,
+    "alpha": 1.0,
+    "beta": 3.0,
+    "rho": 0.5,
+    "q": 1.0,
+    "variant": "AS",
+    "elitist_weight": 0.0,
+    "seed": 0,
+    "time_limit_s": null
+  },
+  "ga": {
+    "population_size": 100,
+    "n_generations": 200,
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.2,
+    "selection": "tournament",
+    "tournament_size": 3,
+    "crossover": "OX",
+    "mutation": "inversion",
+    "elitism": 2,
+    "seed_nearest_neighbor": false,
+    "seed": 0,
+    "time_limit_s": null
+  },
+  "target_tol_pct": 1.0,
+  "custom_coords": null,
+  "custom_meta": null,
+  "budget_note": "equal evaluation budget \u2248 20,000 tours per run (ACO 20 ants \u00d7 1000 iterations = 20,000; GA 100 + 203 gens \u00d7 98 offspring = 19,994), 10 independent runs each",
+  "created": "2026-12-10 21:24:12",
+  "best_known": {
+    "10": {
+      "length": 264.5280257519344,
+      "source": "Exact (Held\u2013Karp dynamic programming)"
+    },
+    "20": {
+      "length": 341.5783254897751,
+      "source": "Best of NN + 2-opt multistart (heuristic \u2013 not proven optimal)"
+    },
+    "30": {
+      "length": 456.9797256969789,
+      "source": "Best of NN + 2-opt multistart (heuristic \u2013 not proven optimal)"
+    },
+    "50": {
+      "length": 553.3067898185141,
+      "source": "Best tour found in this experiment (heuristic, not proven optimal)"
+    }
+  }
+}
