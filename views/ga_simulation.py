@@ -12,6 +12,7 @@ from components.param_forms import ga_inputs
 from components.player import step_player
 from utils.helpers import fmt_pct, gap_pct, get_instance, get_reference, run_cached
 from visualization.charts import operator_activity_figure, run_convergence_figure, single_series_figure
+from visualization.live_animation import ga_live_html, show_live
 from visualization.ga_animation import (chromosome_figure, evolution_figure, operator_routes_figure,
                                         population_grid_figure, tournament_figure)
 from visualization.style import GA_COLOR, GA_DARK, TEXT_2, base_layout, rgba
@@ -51,10 +52,19 @@ metric_row([
     Metric("Final diversity", f"{H['diversity'][-1]:.2f}", f"initial {H['diversity'][0]:.2f} (edge-based)"),
 ])
 
-view = view_switcher("ga view", ["🎬 Evolution", "🧬 Genetic operators", "👥 Population",
+view = view_switcher("ga view", ["✨ Live evolution", "🎬 Evolution", "🧬 Genetic operators", "👥 Population",
                                  "📈 Convergence & diversity", "📘 How GA works"], "ga_view")
 
-if view == "🎬 Evolution":
+if view == "✨ Live evolution":
+    frames = (st.slider("Generations replayed", 2, min(150, G + 1), min(80, G + 1), key="ga_live_frames")
+              if G > 2 else G + 1)
+    show_live(ga_live_html(inst, res, frames))
+    explain("<b>Smooth live replay of the recorded run.</b> Faint blue routes are a fixed sample of chromosomes. They "
+            "cross-fade from generation to generation as selection, crossover and mutation reshape the population. When "
+            "the best-so-far tour (dark blue) improves, the edges that changed flash violet. On the right, every "
+            "chromosome's length slides to its new value (diamonds = elites). Space = play/pause, ← / → = step.")
+
+elif view == "🎬 Evolution":
     c1, c2, _ = st.columns([1, 1, 2])
     speed = c1.select_slider("Animation speed", list(FRAME_SPEEDS), value="Normal", key="ga_evo_speed")
     frames = c2.slider("Frames", 10, min(120, G + 1), min(60, G + 1), key="ga_evo_frames") if G > 10 else G + 1

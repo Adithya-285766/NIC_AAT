@@ -13,6 +13,7 @@ from utils.helpers import fmt_pct, gap_pct, get_instance, get_reference, run_cac
 from visualization.aco_animation import (colony_evolution_figure, construction_figure, iteration_snapshot_figure,
                                          pheromone_heatmap)
 from visualization.charts import run_convergence_figure, single_series_figure
+from visualization.live_animation import aco_live_html, show_live
 from visualization.style import ACO_COLOR, ACO_DARK, TEXT_2
 
 FRAME_SPEEDS = {"Slow": 700, "Normal": 350, "Fast": 150, "Very fast": 60}
@@ -51,10 +52,21 @@ metric_row([
            f"vs first iteration best {H['iter_best'][0]:,.1f}"),
 ])
 
-view = view_switcher("aco view", ["🎬 Colony evolution", "🐜 Tour construction", "🔍 Step-by-step",
+view = view_switcher("aco view", ["✨ Live colony", "🎬 Colony evolution", "🐜 Tour construction", "🔍 Step-by-step",
                                   "📈 Convergence & pheromone", "📘 How ACO works"], "aco_view")
 
-if view == "🎬 Colony evolution":
+if view == "✨ Live colony":
+    c1, c2, _ = st.columns([1, 1, 2])
+    n_ants = c1.slider("Ants drawn", 1, max(2, min(60, p.n_ants)), min(24, p.n_ants), key="aco_live_ants")
+    frames = c2.slider("Iterations replayed", 2, min(150, I), min(80, I), key="aco_live_frames") if I > 2 else I
+    show_live(aco_live_html(inst, res, frames, n_ants))
+    explain("<b>Smooth live replay of the recorded run.</b> Each iteration plays in three phases: the ants 🐜 walk the "
+            "exact tours they built (the dashed grey trail is the iteration's best ant), then every pheromone trail "
+            "fades by (1 − ρ) during <b>evaporation</b>, then trails on short tours thicken during "
+            "<b>reinforcement</b>. A new best tour (dark orange) glows when it is found. "
+            "Space = play/pause, ← / → = step.")
+
+elif view == "🎬 Colony evolution":
     c1, c2, _ = st.columns([1, 1, 2])
     speed = c1.select_slider("Animation speed", list(FRAME_SPEEDS), value="Normal", key="aco_evo_speed")
     frames = c2.slider("Frames", 10, min(120, I), min(60, I), key="aco_evo_frames") if I > 10 else I
